@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Feliz Navidad</title>
+<meta name="claude:search" content="Tarjeta de Navidad interactiva en español, animated Christmas greeting card. Cae nieve sobre un pueblo andino con palmas de cera, siete velitas se encienden una por una y la tarjeta se abre sola para mostrar el mensaje. Se pueden tocar las velitas y la tarjeta, y repetir la animación. Cielo rojo, tarjeta verde pino.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500&family=Berkshire+Swash&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--wine:#4d0c28;--pine:#0f4a3a;--leaf:#2f8f63;--paper:#fff6e9;--ink:#3b1420;--gold:#ffd257;--red:#c9283a;
+  --h:max(200px,min(calc((100svh - 284px)/2),66vw));--w:max(calc(var(--h)*1.32),min(88vw,calc(var(--h)*1.5)))}
+@media(min-aspect-ratio:1/1){:root{--h:max(250px,min(calc(100svh - 290px),50vw,620px));--w:calc(var(--h)*.8)}}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(#5a0e2c,#a01f3a 45%,#e4573f 82%);color:#fff;font:500 16px/1.4 Alegreya,Georgia,serif;overflow-x:clip}
+h1,h2{font-family:"Berkshire Swash",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{position:relative;min-height:100%;display:grid;grid-template-rows:auto 1fr auto;overflow:clip;isolation:isolate}
+#town{position:absolute;z-index:-2;left:0;bottom:92px;width:100%;height:64%}
+#snow{position:absolute;z-index:-1;inset:0;width:100%;height:100%;pointer-events:none}
+h1{padding:clamp(20px,4.5svh,44px) 16px 6px;text-align:center;font-size:clamp(44px,min(12vw,9svh),84px);text-shadow:0 3px 0 #4d0c2866;animation:drop 1.1s cubic-bezier(.2,.8,.3,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-24px)}}
+#town .win{fill:#5a2436;transition:fill .8s}
+.lit #town .win{fill:var(--gold)}
+</style>
+<main id="page">
+<svg id="town" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <path fill="#c23b46" d="M0 330 150 190 260 270 430 90 560 220 690 130 850 40 1010 190 1130 120 1290 230 1430 130 1600 270V600H0Z"/>
+  <path fill="#ffd9d0" d="M430 90 372 151 402 146 424 170 446 142 480 160 503 163ZM850 40 770 85 800 92 826 78 852 108 884 82 930 115ZM1430 130 1385 165 1412 162 1432 182 1456 160 1484 175Z"/>
+  <path fill="#8c1d39" d="M0 420Q170 290 360 370T720 320Q880 250 1040 340T1380 300Q1500 290 1600 360V600H0Z"/>
+  <g id="palms"></g>
+  <path fill="#64142f" d="M0 500Q220 420 480 470T960 450T1600 460V600H0Z"/>
+  <g id="houses"></g>
+</svg>
+<canvas id="snow" aria-hidden="true"></canvas>
+<h1>Feliz Navidad</h1>
+
+<style>
+#stage{display:grid;place-items:center;perspective:1500px;padding-block:6px}
+#card{position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;transition:transform 1.7s cubic-bezier(.5,.05,.2,1);transform:scale(1.1)}
+#card.open{transform:translateY(50%)}
+.leaf,.face{position:absolute;inset:0;border-radius:6px}
+#inside{background:var(--paper);box-shadow:0 14px 0 -4px #4d0c2855,0 22px 40px #3a061c66}
+#cover{transform-style:preserve-3d;transform-origin:50% 0;transform:translateZ(1px);transition:transform 1.7s cubic-bezier(.5,.05,.2,1)}
+.open #cover{transform:translateZ(1px) rotateX(180deg)}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+#front{background:var(--pine);border:2px solid #1c6a54}
+#front::after{content:"";position:absolute;inset:9px;border:2px solid var(--red);border-radius:3px;pointer-events:none}
+#front svg,#back svg{position:absolute;inset:0;width:100%;height:100%}
+#back{background:#f6dcc0;transform:rotateX(180deg)}
+#tap{position:absolute;inset:0;width:100%;height:100%;transform:translateZ(3px)}
+#card.shake{animation:shake .7s}
+@keyframes shake{20%{transform:scale(1.12) rotate(-2deg)}45%{transform:scale(1.14) rotate(2deg)}70%{transform:scale(1.12) rotate(-1deg)}}
+#star{fill:#8a9a63;transition:fill .5s;transform-box:fill-box;transform-origin:center}
+#rays{opacity:0;transition:opacity .6s}
+.bulb{fill:#1c6a4b;transition:fill .5s}
+.star #star{fill:var(--gold);animation:pop .7s}
+.star #rays{opacity:1}
+.star .b1{fill:var(--gold)}.star .b2{fill:#ff6a5c;transition-delay:.15s}.star .b3{fill:#fff6e9;transition-delay:.3s}
+@keyframes pop{40%{transform:scale(1.5) rotate(20deg)}}
+#msg{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:.4em;text-align:center;color:var(--ink);padding:8px 14px;font-size:clamp(14.5px,calc(var(--h)*.068),21px);line-height:1.28;text-wrap:balance}
+#msg p{margin:0}#msg h2{font-size:1.5em;color:var(--red)}#msg .bye{font-style:italic;color:#0f5a44}#msg .bye b{display:block;font:400 1.2em/1.25 "Berkshire Swash",Georgia,serif}
+@media(min-aspect-ratio:1/1){
+  #card{transform:none}
+  #card.open{transform:translateX(50%)}
+  #cover{transform-origin:0 50%}
+  .open #cover{transform:translateZ(1px) rotateY(-180deg)}
+  #back{transform:rotateY(180deg)}
+  #msg{font-size:clamp(14.5px,calc(var(--h)*.044),24px);gap:.9em;padding:20px 26px;line-height:1.35}
+}
+#spark{position:fixed;left:0;top:0;width:18px;height:18px;margin:-9px;border-radius:50%;background:radial-gradient(#fff 20%,#ffd257 45%,#ffd25700 72%);opacity:0;pointer-events:none;z-index:5}
+</style>
+<div id="stage">
+  <div id="card">
+    <div id="inside" class="leaf">
+      <div id="msg">
+        <h2>Con mucho cariño</h2>
+        <p>Que esta Navidad no falten las risas, los buñuelos ni un abrazo para quienes están lejos. Gracias por ser parte de nuestra vida.</p>
+        <p><strong>¡Feliz Navidad y un próspero 2027!</strong></p>
+        <p class="bye"><b>Familia Rodriguez Tibana</b>Luzma, Juan, Mariale, Laura y Andrés</p>
+      </div>
+    </div>
+    <div id="cover" class="leaf">
+      <div id="front" class="face">
+        <svg viewBox="0 0 300 300" aria-hidden="true">
+          <g fill="#fff6e9" opacity=".5"><circle cx="40" cy="70" r="3"/><circle cx="68" cy="150" r="4"/><circle cx="250" cy="60" r="4"/><circle cx="238" cy="140" r="3"/><circle cx="92" cy="52" r="2.5"/><circle cx="205" cy="96" r="2.5"/><circle cx="34" cy="205" r="3"/><circle cx="268" cy="200" r="3"/></g>
+          <path fill="#fff6e9" d="M-200 258Q150 226 500 258V400H-200Z"/>
+          <rect x="139" y="235" width="22" height="26" fill="#7a3b24"/>
+          <g fill="#2f8f63"><path d="M150 150 232 238Q190 250 150 240 110 250 68 238Z"/><path d="M150 105 214 184Q182 194 150 186 118 194 86 184Z"/><path d="M150 62 194 132Q172 141 150 134 128 141 106 132Z"/></g>
+          <g fill="#1f7350"><path d="M150 150 232 238Q190 250 150 240Z"/><path d="M150 105 214 184Q182 194 150 186Z"/><path d="M150 62 194 132Q172 141 150 134Z"/></g>
+          <g fill="none" stroke="#fff6e9" stroke-width="4" stroke-linecap="round"><path d="M108 132Q129 140 150 133T192 132M88 184Q119 193 150 185T212 184M74 231Q112 241 150 232T226 231"/></g>
+          <g><circle class="bulb b1" cx="136" cy="112" r="6"/><circle class="bulb b2" cx="164" cy="121" r="6"/><circle class="bulb b3" cx="120" cy="164" r="6"/><circle class="bulb b1" cx="152" cy="160" r="6"/><circle class="bulb b2" cx="182" cy="170" r="6"/><circle class="bulb b2" cx="102" cy="220" r="7"/><circle class="bulb b1" cx="132" cy="213" r="7"/><circle class="bulb b3" cx="164" cy="219" r="7"/><circle class="bulb b1" cx="198" cy="222" r="7"/></g>
+          <g id="rays" stroke="#ffd257" stroke-width="3" stroke-linecap="round"><path d="M150 16V6M182 34 191 28M118 34 109 28M186 58 197 62M114 58 103 62"/></g>
+          <path id="star" d="M150 22 157.500 38.700 175.700 40.700 162.100 53 165.900 70.900 150 61.800 134.100 70.900 137.900 53 124.300 40.700 142.500 38.700Z"/>
+          <g><rect x="78" y="246" width="34" height="28" fill="#c9283a"/><path d="M92 246h7v28h-7z" fill="#ffd257"/><rect x="190" y="240" width="28" height="36" fill="#2c6aa0"/><path d="M190 254h28v7h-28z" fill="#fff6e9"/></g>
+        </svg>
+      </div>
+      <div id="back" class="face">
+        <!-- buñuelos, natilla y una flor de Navidad -->
+        <svg viewBox="0 0 300 240" aria-hidden="true">
+          <path fill="#c9283a" d="M-300 168H600V700H-300Z"/>
+          <path fill="none" stroke="#fff6e9" stroke-width="3" stroke-dasharray="10 8" d="M-300 178H600"/>
+          <g fill="none" stroke="#fffaf2" stroke-width="5" stroke-linecap="round" opacity=".85"><path d="M88 70q-10-12 0-24t0-24M118 60q-10-12 0-24t0-24"/></g>
+          <ellipse cx="108" cy="192" rx="96" ry="22" fill="#8c1d39"/>
+          <ellipse cx="108" cy="184" rx="94" ry="22" fill="#fffaf2"/><ellipse cx="108" cy="181" rx="72" ry="14" fill="#dfeaf0"/>
+          <g id="bun"></g>
+          <ellipse cx="236" cy="206" rx="56" ry="14" fill="#8c1d39"/><ellipse cx="236" cy="200" rx="55" ry="14" fill="#fffaf2"/>
+          <path fill="#f7dfae" d="M200 160 236 148 272 160 236 173Z"/><path fill="#e9c582" d="M200 160V188L236 201V173Z"/><path fill="#d8ac66" d="M272 160V188L236 201V173Z"/>
+          <g fill="#a3592c"><circle cx="226" cy="158" r="1.800"/><circle cx="238" cy="154" r="1.800"/><circle cx="248" cy="161" r="1.800"/><circle cx="235" cy="165" r="1.800"/><circle cx="217" cy="161" r="1.500"/><circle cx="257" cy="158" r="1.500"/></g>
+          <path d="M224 150 262 138" stroke="#8a4522" stroke-width="7" stroke-linecap="round"/><path d="M226 148 260 137" stroke="#b8693a" stroke-width="2" stroke-linecap="round"/>
+          <g id="flower" transform="translate(232 72)"></g>
+        </svg>
+      </div>
+    </div>
+    <button id="tap" aria-label="Abrir la tarjeta" aria-expanded="false"></button>
+  </div>
+</div>
+
+<style>
+#sill{position:relative;height:158px;margin-top:4px}
+#sill::before{content:"";position:absolute;inset:44px -6% -20px;background:linear-gradient(#fff3ee,#f3c9c4);border-radius:50% 50% 0 0/34px 34px 0 0}
+#row{position:relative;display:flex;justify-content:center;gap:clamp(0px,1.2vw,18px);padding-inline:10px;height:104px;align-items:flex-end}
+#row button{position:relative;flex:0 1 62px;height:104px;display:block}
+#row svg{position:absolute;bottom:0;left:50%;width:46px;height:96px;margin-left:-23px;overflow:visible}
+.glow{position:absolute;left:50%;top:-34px;width:130px;height:130px;margin-left:-65px;border-radius:50%;background:radial-gradient(#ffe08acc,#ffb14a55 40%,#ffb14a00 70%);opacity:0;transform:scale(.4);transition:opacity .6s,transform .6s;pointer-events:none}
+.flame{opacity:0;transform:scale(0);transform-origin:23px 34px;transition:opacity .25s,transform .4s cubic-bezier(.3,1.8,.5,1)}
+.on .flame{opacity:1;transform:none}.on .glow{opacity:.85;transform:none}
+.on .flame g{animation:flick 1.3s ease-in-out infinite alternate;transform-origin:23px 34px}
+@keyframes flick{0%{transform:scale(1,1) rotate(-2deg)}35%{transform:scale(.93,1.08) rotate(2deg)}70%{transform:scale(1.04,.95) rotate(-1deg)}100%{transform:scale(.96,1.05) rotate(3deg)}}
+.wish{position:absolute;left:50%;top:-30px;transform:translateX(-50%);font:400 19px/1 "Berkshire Swash",Georgia,serif;color:#8f1730;background:#fff6e9;padding:6px 10px 7px;border-radius:14px;opacity:0;pointer-events:none;z-index:3;white-space:nowrap}
+.say{z-index:2}.say .wish{animation:say 1.5s both}
+@keyframes say{0%{opacity:0;transform:translate(-50%,12px)}25%,70%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-10px)}}
+#foot{position:relative;height:50px;display:grid;place-items:center;color:var(--ink);font-size:16px}
+#foot>*{grid-area:1/1;margin:0;transition:opacity .4s,visibility .4s}
+#again{min-height:44px;padding:0 20px;font-weight:700;color:#8f1730;text-decoration:underline;text-underline-offset:4px;opacity:0;visibility:hidden}
+.done #again{opacity:1;visibility:visible}.done #hint{opacity:0;visibility:hidden}
+</style>
+<div id="sill">
+  <div id="row"></div>
+  <div id="foot"><p id="hint">Se encienden las velitas…</p><button id="again">Ver otra vez</button></div>
+</div>
+<i id="spark" aria-hidden="true"></i>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i),page=$('page'),card=$('card'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- Textos de las velitas ---------- */
+const wishes=['Paz','Unión','Alegría','Esperanza','Salud','Gratitud','Amor'];
+const wax=[['#ffd257','#e0a92f'],['#c9283a','#951a2d'],['#2f8f63','#1c6a4b'],['#fffaf2','#ecd3c6'],['#2c6aa0','#1c4c78'],['#ff8fa0','#de6579'],['#ffd257','#e0a92f']];
+const tall=[50,42,54,46,56,40,50];
+$('row').innerHTML=wishes.map((t,i)=>{const y=94-tall[i],d=y-36;return `<button aria-label="Velita: ${t}"><span class="glow"></span>
+<svg viewBox="0 0 46 96" aria-hidden="true"><ellipse cx="23" cy="93" rx="19" ry="4" fill="#d99a98"/>
+<path d="M12 ${y}H34V90Q23 97 12 90Z" fill="${wax[i][0]}"/><path d="M25 ${y}H34V90Q30 93 25 93.500Z" fill="${wax[i][1]}"/>
+<path d="M12 ${y}Q23 ${y-5} 34 ${y}V${y+13}q-3 5-5 0v-5q-3-3-5 0v10q-3 4-5 0v-9q-3-4-7-2Z" fill="${wax[i][0]}"/><path d="M23 ${y}V${y-8}" stroke="#4d0c28" stroke-width="2"/>
+<g transform="translate(0 ${d})"><g class="flame"><g><path d="M23 2C31 14 34 20 32 27A9.500 9.500 0 0 1 14 27C12 20 18 14 23 2Z" fill="#ff8a2b"/><path d="M23 12C28 20 29 23 28 28A5.300 5.300 0 0 1 18 28C17 23 20 18 23 12Z" fill="#fff0a8"/></g></g></g></svg>
+<span class="wish">${t}</span></button>`}).join('');
+const candles=[...$('row').children];
+
+/* ---------- Pueblo, palmas de cera, buñuelos ---------- */
+$('palms').innerHTML=[[90,250,170],[190,215,170],[330,240,150],[520,215,160],[600,250,120],[655,205,150],[960,200,160],[1010,240,120],[1140,205,170],[1290,180,150],[1390,200,130],[1520,215,150]].map(([x,y,h])=>
+ `<path d="M${x} ${y}V${y+h}" stroke="#e9a99c" stroke-width="5"/><g fill="none" stroke="#3b0a22" stroke-width="6" stroke-linecap="round">`+
+ [[-34,14],[-26,-12],[-8,-26],[14,-24],[29,-8],[33,16]].map(([a,b])=>`<path d="M${x} ${y}q${a*.5} ${b-12} ${a} ${b}"/>`).join('')+
+ `</g><path d="M${x-20} ${y-16}q20-14 40 0" fill="none" stroke="#ffe9e2" stroke-width="4" stroke-linecap="round"/>`).join('');
+const paint=['#1f7a5a','#2c6aa0','#e0a02c','#c9283a','#7a3f8c'];
+let hx=-10,H='';
+for(let i=0;hx<1610;i++){const w=[118,94,132,104,122][i%5],h=[92,120,84,108,98][i%5],y=600-h,c=paint[i%5];
+ H+=`<rect x="${hx}" y="${y}" width="${w}" height="${h}" fill="${i%2?'#f3cfc6':'#fbe2d8'}"/><rect x="${hx}" y="572" width="${w}" height="28" fill="${c}"/>
+ <path d="M${hx-7} ${y+4}L${hx+10} ${y-26}H${hx+w-10}L${hx+w+7} ${y+4}Z" fill="#a8412f"/><path d="M${hx-7} ${y-6}L${hx+10} ${y-32}H${hx+w-10}L${hx+w+7} ${y-6}q-9 9-18 0t-20 0-22 2-20-2-24 1Z" fill="#fff3ee"/>
+ <rect x="${hx+w/2-12}" y="556" width="24" height="44" rx="2" fill="${c}"/>`+
+ [.2,.8].map(k=>`<rect x="${hx+w*k-13}" y="${y+18}" width="26" height="30" fill="${c}"/><rect class="win" x="${hx+w*k-9}" y="${y+22}" width="18" height="26"/><path d="M${hx+w*k} ${y+22}v26" stroke="${c}" stroke-width="2"/><path d="M${hx+w*k-17} ${y+50}h34" stroke="${c}" stroke-width="5"/>`).join('');
+ hx+=w}
+$('houses').innerHTML=H;
+$('bun').innerHTML=[[62,162,24],[108,166,25],[154,162,24],[84,128,24],[131,128,24],[107,96,23]].map(([x,y,r])=>
+ `<circle cx="${x}" cy="${y}" r="${r}" fill="#b8641f"/><circle cx="${x-2}" cy="${y-2}" r="${r-2.5}" fill="#e39a3b"/><ellipse cx="${x-7}" cy="${y-9}" rx="${r*.4}" ry="${r*.26}" fill="#f8c873" transform="rotate(-30 ${x-7} ${y-9})"/><path d="M${x+2} ${y+9}q7 1 10-6" fill="none" stroke="#b8641f" stroke-width="2" stroke-linecap="round"/>`).join('');
+const petal=(n,l,w,f,o)=>Array.from({length:n},(_,i)=>`<path transform="rotate(${i*360/n+o})" d="M0 0C${w} ${-l*.35} ${w*.8} ${-l*.7} 0 ${-l}C${-w*.8} ${-l*.7} ${-w} ${-l*.35} 0 0Z" fill="${f}"/>`).join('');
+$('flower').innerHTML=petal(5,56,17,'#1f7350',18)+petal(6,46,16,'#a81c30',0)+petal(6,33,12,'#d93347',30)+'<g fill="#ffd257"><circle r="4"/><circle cx="7" cy="3" r="3"/><circle cx="-6" cy="4" r="3"/><circle cy="-7" r="3"/></g>';
+
+/* ---------- Nieve y papelillo ---------- */
+const cv=$('snow'),g=cv.getContext('2d');let W,HH,flakes=[],bits=[],last=0;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function size(){const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;HH=cv.clientHeight;cv.width=W*d;cv.height=HH*d;g.setTransform(d,0,0,d,0,0);
+ const n=Math.round(Math.min(190,Math.max(80,W*HH/5200)));flakes=Array.from({length:n},()=>{const z=Math.random();return{x:rnd(0,W),y:rnd(0,HH),r:1+z*z*4,v:22+z*50,p:rnd(0,6.3),a:.45+z*.5}});if(calm)draw(0)}
+function draw(dt,t=0){g.clearRect(0,0,W,HH);g.fillStyle='#fff';
+ for(const f of flakes){f.y+=f.v*dt;f.x+=Math.sin(t/1400+f.p)*14*dt;if(f.y>HH+6){f.y=-6;f.x=rnd(0,W)}g.globalAlpha=f.a;g.beginPath();g.arc(f.x,f.y,f.r,0,6.3);g.fill()}
+ bits=bits.filter(b=>b.y<HH+20);
+ for(const b of bits){b.vy+=330*dt;b.vx*=1-1.2*dt;b.vy*=1-.9*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.s+=b.w*dt;g.globalAlpha=1;g.fillStyle=b.c;g.save();g.translate(b.x,b.y);g.rotate(b.s);g.fillRect(-4,-4*Math.cos(b.s*2),8,8*Math.cos(b.s*2));g.restore()}
+ g.globalAlpha=1}
+function loop(t){draw(Math.min(.05,(t-last)/1000),t);last=t;requestAnimationFrame(loop)}
+function burst(){if(calm)return;const r=card.getBoundingClientRect(),o=cv.getBoundingClientRect(),x=r.left+r.width/2-o.left,y=r.top+r.height*.4-o.top;
+ for(let i=0;i<90;i++){const a=rnd(-Math.PI,0),v=rnd(260,760);bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-120,s:rnd(0,6),w:rnd(-7,7),c:['#ffd257','#fff6e9','#2f8f63','#ff8fa0','#4b95d1'][i%5]})}}
+const ro=new ResizeObserver(size);ro.observe(cv);size();if(!calm)requestAnimationFrame(loop);
+
+/* ---------- Secuencia: velitas, chispa, estrella, tarjeta ---------- */
+let run=0,ending=false;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const say=c=>{candles.forEach(k=>k.classList.remove('say'));void c.offsetWidth;c.classList.add('say')};
+function light(c){c.classList.add('on');say(c);if(candles.filter(k=>k.classList.contains('on')).length>=4)page.classList.add('lit')}
+function setOpen(o){card.classList.toggle('open',o);$('tap').setAttribute('aria-expanded',o);$('tap').setAttribute('aria-label',o?'Cerrar la tarjeta':'Abrir la tarjeta')}
+function finish(){run++;ending=false;candles.forEach(c=>c.classList.add('on'));page.classList.add('lit','star','done');card.classList.remove('shake');setOpen(true);setTimeout(burst,350)}
+async function fly(from){const a=from.querySelector('.flame').getBoundingClientRect(),b=$('star').getBoundingClientRect(),x=a.left+a.width/2,y=a.top,X=b.left+b.width/2,Y=b.top+b.height/2;
+ const p=q=>`translate(${q[0]}px,${q[1]}px) scale(${q[2]})`,steps=[];
+ for(let i=0;i<=20;i++){const k=i/20,cx=Math.max(20,Math.min(innerWidth-20,X+(x>X?1:-1)*innerWidth*.32)),cy=Y-30;steps.push({transform:p([(1-k)**2*x+2*k*(1-k)*cx+k*k*X,(1-k)**2*y+2*k*(1-k)*cy+k*k*Y,1.2+Math.sin(k*3.14)*1.6]),opacity:1})}
+ await $('spark').animate(steps,{duration:calm?1:1200,easing:'ease-in-out'}).finished}
+async function end(from){if(ending)return;ending=true;const me=++run;
+ await wait(700);if(me!==run)return;await fly(from);if(me!==run)return;
+ page.classList.add('star');await wait(650);if(me!==run)return;
+ card.classList.add('shake');await wait(700);if(me!==run)return;finish()}
+async function play(){const me=++run;ending=false;bits=[];page.classList.remove('lit','star','done');candles.forEach(c=>c.classList.remove('on','say'));setOpen(false);
+ await wait(1900);
+ for(const c of candles){if(me!==run)return;if(c.classList.contains('on'))continue;light(c);if(c===candles.at(-1)||candles.every(k=>k.classList.contains('on')))break;await wait(760)}
+ if(me===run)end(candles.at(-1))}
+candles.forEach(c=>c.addEventListener('click',()=>{if(c.classList.contains('on')){say(c);return}light(c);if(candles.every(k=>k.classList.contains('on')))end(c)}));
+$('tap').addEventListener('click',()=>{if(!page.classList.contains('done'))finish();else setOpen(!card.classList.contains('open'))});
+$('again').addEventListener('click',play);
+const start=()=>{if(!document.hidden){document.removeEventListener('visibilitychange',start);play()}};
+document.addEventListener('visibilitychange',start);start();
+}
+</script>
+</body>
+</html>
